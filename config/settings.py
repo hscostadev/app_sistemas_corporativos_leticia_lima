@@ -32,11 +32,11 @@ DJANGO_APPS = [
 ]
 
 THIRD_APPS = [
-    '',
+    # '',
 ]
 
 PROJECT_APPS = [
-    '',
+    # '',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_APPS + PROJECT_APPS

@@ -3,6 +3,7 @@ from pathlib import Path
 import os
 import sys
 from dotenv import load_dotenv
+from corsheaders.defaults import default_headers
 
 
 
@@ -24,7 +25,10 @@ SECRET_KEY = str(os.getenv("SECRET_KEY"))
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = bool(os.getenv("DEBUG"))
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0,1",
+]
 
 
 # Application definition
@@ -38,7 +42,7 @@ DJANGO_APPS = [
 ]
 
 THIRD_APPS = [
-    # '',
+    'corsheaders',
 ]
 
 PROJECT_APPS = [
@@ -50,6 +54,8 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_APPS + PROJECT_APPS
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # TODO: Não deixar de ativar, quando possível, o CORSHEADERS
+    # 'corsheaders,middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -138,3 +144,18 @@ EMAIL_PORT          = str(os.getenv("EMAIL_PORT"))
 DEFAULT_FROM_EMAIL  = str(os.getenv("DEFAULT_FROM_EMAIL"))
 SERVER_EMAIL        = DEFAULT_FROM_EMAIL
 EMAIL_USE_TLS       = bool(os.getenv("EMAIL_USE_TLE"))
+
+
+# CORS Config
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    'X-Register',
+]
+CORS_CONFIG_ALLOW_ALL = True
+CORS_ALLOW_CREDENTIALS = False
+CORS_ORIGIN_WHITELIST = ["https://meusite.com", ]
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    ADMINS = [(os.getenv("SUPER_USER"), os.getenv("EMAIL"))]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True

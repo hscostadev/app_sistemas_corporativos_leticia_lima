@@ -2,6 +2,7 @@ from pathlib import Path
 
 import os
 import sys
+from dotenv import load_dotenv
 
 
 
@@ -9,16 +10,21 @@ import sys
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATICFILES_DIR = os.path.join(BASE_DIR, "config", "static", "assets")
 STATICROOT_DIR  = os.path.join(BASE_DIR, "config", "static", "staticroot")
-MEDIA_DIR       = os.path.join(BASE_DIR, "config", "media")
-TEMPLATES_DIR   = os.path.join(BASE_DIR, "config", "templates")
+MEDIA_DIR       = os.path.join(BASE_DIR, "config", "static", "media")
+TEMPLATES_DIR   = os.path.join(BASE_DIR, "config", "static", "templates")
+APPS_DIR        = str(os.path.join(BASE_DIR, 'apps'))
+
+sys.path.insert(0, APPS_DIR)
+
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-%&vhw#jw6x^000$(zf03k1@m_1%-j(kp0@slic7p#l$ks9+m&8'
+SECRET_KEY = str(os.getenv("SECRET_KEY"))
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = bool(os.getenv("DEBUG"))
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -75,7 +81,14 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.path.join(BASE_DIR, str(os.getenv("NAME_DB"))),
+
+        # For PostgreSQL
+        # 'NAME':     str(os.getenv("NAME_DB")),
+        # 'USER':     str(os.getenv("USER_DB")),
+        # 'PASSWORD': str(os.getenv("PSWD_DB")),
+        # 'HOST':     str(os.getenv("HOST_DB")),
+        # 'PORT':     str(os.getenv("PORT_DB")),
     }
 }
 
@@ -115,3 +128,13 @@ MEDIA_ROOT = MEDIA_DIR
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Configuração de email
+EMAIL_HOST          = str(os.getenv("EMAIL_HOST"))
+EMAIL_HOST_USER     = str(os.getenv("EMAIL_HOST_USER"))
+EMAIL_HOST_PASSWORD = str(os.getenv("EMAIL_HOST_PSWD"))
+EMAIL_PORT          = str(os.getenv("EMAIL_PORT"))
+DEFAULT_FROM_EMAIL  = str(os.getenv("DEFAULT_FROM_EMAIL"))
+SERVER_EMAIL        = DEFAULT_FROM_EMAIL
+EMAIL_USE_TLS       = bool(os.getenv("EMAIL_USE_TLE"))
